@@ -1615,8 +1615,8 @@ Reach for `kill -9` last, because it skips every cleanup trap. Send `TERM`, wait
 `xargs` turns lines of input into command arguments; `-P N` runs up to N at once. It's the simplest way to parallelize a big batch:
 
 ```bash
-# Compress every .log file, 4 at a time, safe with any filename (Section 24 explains -print0/-0)
-find /var/log/myapp -name '*.log' -print0 | xargs -0 -n 1 -P 4 gzip
+# Compress every .log file, 4 at a time, safe with any filename (-r skips running gzip if 0 files match; Section 24)
+find /var/log/myapp -name '*.log' -print0 | xargs -0 -r -n 1 -P 4 gzip
 
 # Check HTTP status of many URLs, 8 at a time
 xargs -n 1 -P 8 curl -s -o /dev/null -w '%{http_code} %{url_effective}\n' < urls.txt
@@ -1772,8 +1772,8 @@ for f in $(find . -name '*.txt'); do rm "$f"; done   # Same bug, different shape
 # 1. Let find run the command itself; {} + batches many files per call
 find . -name '*.txt' -exec rm -- {} +
 
-# 2. NUL-separated into xargs (-0 reads NUL-separated input)
-find . -name '*.log' -mtime +30 -print0 | xargs -0 rm -f --
+# 2. NUL-separated into xargs (-0 reads NUL input; -r skips running if nothing matched on GNU Linux)
+find . -name '*.log' -mtime +30 -print0 | xargs -0 -r rm -f --
 
 # 3. NUL-separated into a Bash loop (read -d '' reads up to a NUL)
 while IFS= read -r -d '' f; do
@@ -1817,8 +1817,8 @@ Starting globs with `./` protects against a file named `-rf` being read as an op
 > ```bash
 > mkdir -p /tmp/evil && cd /tmp/evil
 > touch "plain.txt" "two words.txt" "./-n.txt" $'new\nline.txt'
-> find . -name '*.txt' | xargs ls -l               # watch it break
-> find . -name '*.txt' -print0 | xargs -0 ls -l -- # works for all four
+> find . -name '*.txt' | xargs ls -l                  # watch it break
+> find . -name '*.txt' -print0 | xargs -0 -r ls -l -- # works for all four (and safe when empty)
 > ```
 
 ---
@@ -2861,7 +2861,7 @@ Grouped by job. The section number tells you where the full story lives.
 | Loop keeps variables | `while …; done < <(cmd)` | (17) |
 | Isolated `cd` | `( cd dir && make )` | (17) |
 | Background + wait | `cmd & pid=$!; wait "$pid"` | (21) |
-| Parallel batch | `xargs -0 -n 1 -P 4 cmd` | (21) |
+| Parallel batch | `xargs -0 -r -n 1 -P 4 cmd` | (21) |
 
 ### Arguments, Input & Cleanup
 | Task | Syntax | Notes |
@@ -2885,7 +2885,7 @@ Grouped by job. The section number tells you where the full story lives.
 | JSON field | `jq -r '.name' f.json` | `--arg` for variables (23) |
 | Build JSON | `jq -n --arg m "$m" '{msg: $m}'` | (23) |
 | YAML field / edit | `yq '.a.b' f.yaml` / `yq -i '.a = 1' f.yaml` | Go `yq` (23) |
-| Any filename | `find . -print0 \| xargs -0 cmd --` | (24) |
+| Any filename | `find . -print0 \| xargs -0 -r cmd --` | (24) |
 | Timestamp | `date +%Y%m%d-%H%M%S`, `date -u +%FT%TZ` | (25) |
 
 ### Scheduling
