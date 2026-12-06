@@ -2208,31 +2208,37 @@ If someone runs `snapkeep --dest /srv/site/backups /srv/site`, every backup woul
 # Print the physical absolute path of a directory, even if its last
 # parts don't exist yet (we haven't created the destination yet).
 abs_dir() {
-  local dir=${1%/} rest=""
+  local dir=$1 rest="" base
+  while [[ $dir == */ && $dir != / ]]; do dir=${dir%/}; done
   while [[ -n $dir && ! -d $dir ]]; do
     rest="/${dir##*/}$rest"
     dir=$(dirname -- "$dir")
   done
-  printf '%s%s\n' "$(cd -- "${dir:-/}" && pwd -P)" "$rest"
+  base=$(cd -- "${dir:-/}" && pwd -P)
+  if [[ -z $rest ]]; then
+    printf '%s\n' "$base"
+  else
+    printf '%s%s\n' "${base%/}" "$rest"
+  fi
 }
 
 prepare_dest() {
   local src_abs dest_abs
   src_abs=$(abs_dir "$SOURCE_DIR")
   dest_abs=$(abs_dir "$DEST_DIR")
-  if [[ $dest_abs == "$src_abs" || $dest_abs == "$src_abs"/* ]]; then
+  if [[ $dest_abs == "$src_abs" || $dest_abs == "${src_abs%/}"/* ]]; then
     die "destination $DEST_DIR is inside the source; the backup would eat itself"
   fi
   if [[ ! -d $DEST_DIR ]]; then
     run mkdir -p -- "$DEST_DIR"
   fi
-  if [[ -d $DEST_DIR ]]; then   # still missing only in a dry run
+  if (( ! DRY_RUN )); then
     acquire_lock
   fi
 }
 ```
 
-Notice the order: the safety check happens *before* `mkdir`, so a refused run leaves no trace. In dry-run mode `run mkdir` only logs, so the lock is skipped when the folder doesn't exist yet.
+Notice the order: the safety check happens *before* `mkdir`, so a refused run leaves no trace. Stripping a trailing `/` in `"${src_abs%/}"/*` ensures even backing up `/` itself is caught (`/*` instead of `//*`). And skipping `acquire_lock` during `--dry-run` ensures a dry run truly writes nothing to disk (not even `.snapkeep.lock`) and works against read-only destinations.
 
 ### 31. The Backup, the Rotation and `main`
 
