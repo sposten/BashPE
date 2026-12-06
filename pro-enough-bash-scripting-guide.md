@@ -1299,7 +1299,7 @@ while IFS= read -r f; do echo "$f"; done < <(find . -name '*.md')
 tar -czf - src/ | tee >(sha256sum > backup.sha256) > backup.tar.gz   # >( ) writes
 ```
 
-It's Bash-only (not POSIX `sh`), and it's one of the features that makes Bash worth choosing over `sh`.
+It's Bash-only (not POSIX `sh`), and it's one of the features that makes Bash worth choosing over `sh`. One caveat with `>(...)`: it runs **asynchronously**, so Bash doesn't wait for `sha256sum` to finish writing `backup.sha256` before starting the next command. If the next line reads `backup.sha256`, call `wait` (Bash 4.4+) or run `sha256sum backup.tar.gz > backup.sha256` in a separate step.
 
 #### Subshells `( )` vs. Groups `{ }`
 Both group commands, but they're very different:
