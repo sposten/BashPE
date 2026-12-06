@@ -1080,8 +1080,8 @@ Every command, function and script ends with an **exit code** (also called exit 
 `$?` holds the exit code of the most recent command, and it's overwritten by the very next one:
 
 ```bash
-grep -q "needle" haystack.txt
-status=$?                  # Save it immediately if you need it later
+status=0
+grep -q "needle" haystack.txt || status=$?   # || prevents set -e from exiting on 1 or 2
 case $status in
   0) echo "found" ;;
   1) echo "not found" ;;
@@ -1089,7 +1089,7 @@ case $status in
 esac
 ```
 
-Most of the time you don't need `$?` at all. `if cmd; then` checks it for you, and it's cleaner.
+Notice the `|| status=$?`: under `set -e` (Section 5), a bare `grep -q` would exit the script on status `1` or `2` before you ever reached `status=$?`. Most of the time you don't need `$?` at all—`if cmd; then` checks it for you and is cleaner.
 
 #### Codes Worth Recognizing
 
