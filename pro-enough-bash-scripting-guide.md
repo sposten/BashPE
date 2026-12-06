@@ -1665,7 +1665,7 @@ sed '/^#/d; /^$/d' config                                   # Drop comments and 
 sed "s|@HOST@|$host|g" template > out                       # Any delimiter works: | avoids / clashes
 ```
 
-In-place editing differs between GNU and macOS: `sed -i 's/a/b/' f` on Linux, `sed -i '' 's/a/b/' f` on macOS (Section 35). For portable scripts, write to a temp file and `mv` it back.
+Only interpolate a shell variable into `sed` when you trust or have validated its value: characters like `&`, `\`, `|` or newlines corrupt the substitution (and on GNU `sed`, untrusted input can even execute commands via the `e` flag). For arbitrary strings, pass values via environment variables (`envsubst`) or `awk -v` instead. In-place editing also differs between GNU and macOS: `sed -i 's/a/b/' f` on Linux, `sed -i '' 's/a/b/' f` on macOS (Section 35). For portable scripts, write to a temp file and `mv` it back.
 
 #### `awk`: When `cut` Isn't Enough
 `awk` splits each line into fields `$1`, `$2`… and runs a small program on each. It's a full language; in scripts, a few patterns cover most needs:
