@@ -795,9 +795,13 @@ fi
 This is where tests earn their keep. Check every argument before using it:
 
 ```bash
-[[ $port =~ ^[0-9]+$ ]] && (( port >= 1 && port <= 65535 )) ||
-  { echo "bad port: $port" >&2; exit 2; }
+if ! [[ $port =~ ^[1-9][0-9]{0,4}$ ]] || (( port > 65535 )); then
+  echo "bad port: $port" >&2
+  exit 2
+fi
 ```
+
+Starting with `[1-9]` and capping at 5 digits avoids both the leading-zero octal trap (`080`, `0100000`) and 64-bit integer overflow before `(( ... ))` ever runs.
 
 > **Try It Yourself (2 mins):**
 > ```bash
