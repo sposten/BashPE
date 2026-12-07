@@ -678,8 +678,8 @@ Every argument stays exactly as you wrote it, even ones with spaces. Never do `c
 mapfile -t lines < hosts.txt        # One element per line (Bash 4+; also called readarray)
 mapfile -t logs < <(find /var/log -name '*.log' -mtime -1)   # From a command (Section 17)
 
+shopt -s nullglob                   # Must come BEFORE the glob; otherwise no matches leaves "*.csv"
 files=(*.csv)                       # From a glob: safe with any filename
-shopt -s nullglob                   # ...but without this, no matches leaves the literal "*.csv"
 ```
 
 `mapfile` isn't in Bash 3.2; the portable fallback is a `while IFS= read -r` loop that appends (Section 13).
