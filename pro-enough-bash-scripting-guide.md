@@ -2706,7 +2706,7 @@ The Linux guide's Section 23 introduced `cron`; Section 32 built a systemd timer
 | Where | Every Unix | Most Linux distros | macOS |
 | Define | One line in `crontab -e` | `.service` + `.timer` files | A `.plist` file |
 | Logs | Only what you redirect | `journalctl -u name` automatically | `StandardOutPath` in the plist |
-| Missed runs (machine off) | Skipped | `Persistent=true` catches up | Runs at next wake |
+| Missed runs (off / asleep) | Skipped | `Persistent=true` catches up (even after power-off) | Runs at next wake from sleep (skipped if powered off) |
 | Prevent overlap | You add `flock` | A service can't start twice | One job at a time |
 | Test now | Wait, or copy the line | `systemctl start name.service` | `launchctl kickstart` |
 
@@ -2715,7 +2715,7 @@ The Linux guide's Section 23 introduced `cron`; Section 32 built a systemd timer
 SHELL=/bin/bash
 PATH=/usr/local/bin:/usr/bin:/bin
 MAILTO=""
-30 2 * * * /usr/bin/flock -n /tmp/report.lock /home/sam/bin/report.sh >> /home/sam/logs/report.log 2>&1
+30 2 * * * /usr/bin/flock -n /home/sam/logs/report.lock /home/sam/bin/report.sh >> /home/sam/logs/report.log 2>&1
 0 3 * * 1 /home/sam/bin/weekly.sh "$(date +\%F)" >> /home/sam/logs/weekly.log 2>&1
 ```
 
