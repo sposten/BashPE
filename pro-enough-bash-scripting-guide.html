@@ -357,8 +357,196 @@
     .callout.try { background: #fffbeb; border-color: #d97706; }
     .quote { margin: 1rem 0; padding: 0.4rem 1rem; border-left: 4px solid var(--border); color: var(--muted); }
 
+    /* Math (MathJax SVG) and figures */
+    .math-display { overflow-x: auto; margin: 1rem 0; text-align: center; }
+    .math-display mjx-container[display="true"] { margin: 0.4em 0 !important; }
+    mjx-container svg { overflow: visible; }
+    figure { margin: 1.2rem 0; text-align: center; }
+    img { max-width: 100%; height: auto; }
+    figcaption, .figcap { color: var(--muted); font-size: 0.88rem; margin-top: 0.4rem; }
+    @media print {
+      .math-display { overflow: visible; page-break-inside: avoid; }
+      img { max-height: 7.5in; page-break-inside: avoid; }
+    }
+
 </style>
-</head>
+<style type="text/css">.CtxtMenu_InfoClose {  top:.2em; right:.2em;}
+.CtxtMenu_InfoContent {  overflow:auto; text-align:left; font-size:80%;  padding:.4em .6em; border:1px inset; margin:1em 0px;  max-height:20em; max-width:30em; background-color:#EEEEEE;  white-space:normal;}
+.CtxtMenu_Info.CtxtMenu_MousePost {outline:none;}
+.CtxtMenu_Info {  position:fixed; left:50%; width:auto; text-align:center;  border:3px outset; padding:1em 2em; background-color:#DDDDDD;  color:black;  cursor:default; font-family:message-box; font-size:120%;  font-style:normal; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 15px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius:15px;               /* Safari and Chrome */  -moz-border-radius:15px;                  /* Firefox */  -khtml-border-radius:15px;                /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */  filter:progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color="gray", Positive="true"); /* IE */}
+</style><style type="text/css">.CtxtMenu_MenuClose {  position:absolute;  cursor:pointer;  display:inline-block;  border:2px solid #AAA;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  font-family: "Courier New", Courier;  font-size:24px;  color:#F0F0F0}
+.CtxtMenu_MenuClose span {  display:block; background-color:#AAA; border:1.5px solid;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  line-height:0;  padding:8px 0 6px     /* may need to be browser-specific */}
+.CtxtMenu_MenuClose:hover {  color:white!important;  border:2px solid #CCC!important}
+.CtxtMenu_MenuClose:hover span {  background-color:#CCC!important}
+.CtxtMenu_MenuClose:hover:focus {  outline:none}
+</style><style type="text/css">.CtxtMenu_Menu {  position:absolute;  background-color:white;  color:black;  width:auto; padding:5px 0px;  border:1px solid #CCCCCC; margin:0; cursor:default;  font: menu; text-align:left; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 5px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius: 5px;             /* Safari and Chrome */  -moz-border-radius: 5px;                /* Firefox */  -khtml-border-radius: 5px;              /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */}
+.CtxtMenu_MenuItem {  padding: 1px 2em;  background:transparent;}
+.CtxtMenu_MenuArrow {  position:absolute; right:.5em; padding-top:.25em; color:#666666;  font-family: null; font-size: .75em}
+.CtxtMenu_MenuActive .CtxtMenu_MenuArrow {color:white}
+.CtxtMenu_MenuArrow.CtxtMenu_RTL {left:.5em; right:auto}
+.CtxtMenu_MenuCheck {  position:absolute; left:.7em;  font-family: null}
+.CtxtMenu_MenuCheck.CtxtMenu_RTL { right:.7em; left:auto }
+.CtxtMenu_MenuRadioCheck {  position:absolute; left: .7em;}
+.CtxtMenu_MenuRadioCheck.CtxtMenu_RTL {  right: .7em; left:auto}
+.CtxtMenu_MenuInputBox {  padding-left: 1em; right:.5em; color:#666666;  font-family: null;}
+.CtxtMenu_MenuInputBox.CtxtMenu_RTL {  left: .1em;}
+.CtxtMenu_MenuComboBox {  left:.1em; padding-bottom:.5em;}
+.CtxtMenu_MenuSlider {  left: .1em;}
+.CtxtMenu_SliderValue {  position:absolute; right:.1em; padding-top:.25em; color:#333333;  font-size: .75em}
+.CtxtMenu_SliderBar {  outline: none; background: #d3d3d3}
+.CtxtMenu_MenuLabel {  padding: 1px 2em 3px 1.33em;  font-style:italic}
+.CtxtMenu_MenuRule {  border-top: 1px solid #DDDDDD;  margin: 4px 3px;}
+.CtxtMenu_MenuDisabled {  color:GrayText}
+.CtxtMenu_MenuActive {  background-color: #606872;  color: white;}
+.CtxtMenu_MenuDisabled:focus {  background-color: #E8E8E8}
+.CtxtMenu_MenuLabel:focus {  background-color: #E8E8E8}
+.CtxtMenu_ContextMenu:focus {  outline:none}
+.CtxtMenu_ContextMenu .CtxtMenu_MenuItem:focus {  outline:none}
+.CtxtMenu_SelectionMenu {  position:relative; float:left;  border-bottom: none; -webkit-box-shadow:none; -webkit-border-radius:0px; }
+.CtxtMenu_SelectionItem {  padding-right: 1em;}
+.CtxtMenu_Selection {  right: 40%; width:50%; }
+.CtxtMenu_SelectionBox {  padding: 0em; max-height:20em; max-width: none;  background-color:#FFFFFF;}
+.CtxtMenu_SelectionDivider {  clear: both; border-top: 2px solid #000000;}
+.CtxtMenu_Menu .CtxtMenu_MenuClose {  top:-10px; left:-10px}
+</style><style id="MJX-SVG-styles">
+mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+  min-height: 1px;
+  min-width: 1px;
+}
+
+mjx-container[jax="SVG"] > svg a {
+  fill: blue;
+  stroke: blue;
+}
+
+mjx-assistive-mml {
+  position: absolute !important;
+  top: 0px;
+  left: 0px;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 1px 0px 0px 0px !important;
+  border: 0px !important;
+  display: block !important;
+  width: auto !important;
+  overflow: hidden !important;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+mjx-assistive-mml[display="block"] {
+  width: 100% !important;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][display="true"][width="full"] {
+  display: flex;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line], svg[data-table] > g > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame], svg[data-table] > g > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed, svg[data-table] > g > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted, svg[data-table] > g > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > g > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
+  stroke-width: 3;
+}
+</style></head>
 <body>
 <main class="page">
 <header class="hero"><div class="badge">The Pro Enough Series</div><h1>The "Pro Enough" Guide to Bash Scripting</h1></header>
@@ -435,32 +623,7 @@
 <li><a href="#scheduling">Scheduling</a></li>
 </ul>
 </li>
-<li><a href="#appendix-b-the-pro-enough-glossary">Appendix B: The "Pro Enough" Glossary</a><ul>
-<li><a href="#a">A</a></li>
-<li><a href="#b">B</a></li>
-<li><a href="#c">C</a></li>
-<li><a href="#d">D</a></li>
-<li><a href="#e">E</a></li>
-<li><a href="#f">F</a></li>
-<li><a href="#g">G</a></li>
-<li><a href="#h">H</a></li>
-<li><a href="#i">I</a></li>
-<li><a href="#j">J</a></li>
-<li><a href="#k">K</a></li>
-<li><a href="#l">L</a></li>
-<li><a href="#m">M</a></li>
-<li><a href="#n">N</a></li>
-<li><a href="#p">P</a></li>
-<li><a href="#q">Q</a></li>
-<li><a href="#r">R</a></li>
-<li><a href="#s">S</a></li>
-<li><a href="#t">T</a></li>
-<li><a href="#u">U</a></li>
-<li><a href="#w">W</a></li>
-<li><a href="#x">X</a></li>
-<li><a href="#y">Y</a></li>
-<li><a href="#z">Z</a></li>
-</ul>
+<li><a href="#appendix-b-the-pro-enough-glossary">Appendix B: The "Pro Enough" Glossary</a>
 </li>
 <li><a href="#appendix-c-where-to-learn-more">Appendix C: Where to Learn More</a><ul>
 <li><a href="#books">Books</a></li>
@@ -1007,7 +1170,7 @@ if (( retries &gt;= MAX_RETRIES )); then echo "giving up"; fi
 <ul>
 <li><strong>No floats.</strong> <code>echo $(( 10 / 3 ))</code> is <code>3</code>. For decimals, call out: <code>awk 'BEGIN { printf "%.2f\n", 10/3 }'</code> or <code>echo 'scale=2; 10/3' | bc</code>. If you need lots of this, it's Python time (Section 1).</li>
 <li><strong>Leading zeros mean octal.</strong> <code>$(( 08 + 1 ))</code> is an <em>error</em> ("value too great for base") because <code>08</code> looks like octal. This bites when you do math on <code>date +%m</code> or <code>date +%H</code>. Force base 10 with <code>$(( 10#$month + 1 ))</code>.</li>
-<li><strong>Non-numbers become 0, silently.</strong> <code>x=hello; echo $(( x + 1 ))</code> prints <code>1</code> (Bash treats <code>hello</code> as a variable name that's unset). Validate input first (Section 11).</li>
+<li><strong>Non-numbers are evaluated as expressions, not rejected.</strong> Without <code>set -u</code>, <code>x=hello; echo $(( x + 1 ))</code> treats <code>hello</code> as an unset variable (<code>0</code>) and prints <code>1</code>; with <code>set -u</code>, it aborts with <code>hello: unbound variable</code>. Worse, untrusted input like <code>x='a[$(cmd)]'</code> actually <strong>executes <code>cmd</code></strong> inside <code>$(( ))</code>, <code>(( ))</code>, <code>[[ -eq ]]</code>, or <code>declare -i</code>. Always validate numbers with a regex before putting them in arithmetic (Section 11, Section 36).</li>
 </ul>
 <div class="callout try">
 <p><strong>Try It Yourself (2 mins):</strong></p>
@@ -1053,9 +1216,9 @@ echo "$(( $(ls /etc | wc -l) * 2 )) is twice the files in /etc"
 </table>
 <pre><code class="language-bash">port="${PORT:-8080}"                            # Env var with a fallback
 : "${DEPLOY_ENV:?set DEPLOY_ENV to staging or prod}"   # Required; exits with that message
-curl ${TOKEN:+-H "Authorization: Bearer $TOKEN"} https://api.example.com/status
+curl ${PROXY:+--proxy "$PROXY"} https://api.example.com/status
 </code></pre>
-<p>That middle line uses <code>:</code>, the "do nothing" builtin, just so the expansion gets evaluated. It's the idiomatic way to say "these variables must be set" at the top of a script. (The last line is one of those rare <em>deliberate</em> unquoted expansions: when <code>TOKEN</code> is empty, it vanishes entirely; when set, it becomes the header arguments. For anything fancier, build an array instead, Section 10.)</p>
+<p>That middle line uses <code>:</code>, the "do nothing" builtin, just so the expansion gets evaluated. It's the idiomatic way to say "these variables must be set" at the top of a script. (The last line is one of those rare <em>deliberate</em> unquoted expansions: when <code>PROXY</code> is empty, it vanishes entirely; when set, it becomes the two <code>--proxy</code> arguments. Don't pass secrets like API tokens on the command line though—read them from a file instead, Section 36—and for anything fancier, build an array, Section 10.)</p>
 <h4 id="length-and-substrings">Length and Substrings</h4>
 <pre><code class="language-bash">s="pro-enough-guide"
 echo "${#s}"        # 16       length
@@ -1135,8 +1298,8 @@ echo "${!var}"     # https://example.com
 <div class="callout try">
 <p><strong>Try It Yourself (3 mins):</strong> Without calling <code>basename</code>, <code>dirname</code> or <code>sed</code>, take <code>f=/home/sam/photos/IMG_0042.JPEG</code> and print: <code>IMG_0042.JPEG</code>, <code>/home/sam/photos</code>, <code>IMG_0042</code>, <code>jpeg</code> (lowercase; Bash 4+) and <code>IMG_0042.jpg</code>.</p>
 <pre><code class="language-bash">f=/home/sam/photos/IMG_0042.JPEG
-b="${f##*/}"; echo "$b" "${f%/*}" "${b%.*}"
-ext="${b##*.}"; echo "${ext,,}" "${b%.*}.jpg"
+b="${f##*/}"; echo "<span class="math-inline">\(b" "\)</span>{f%/*}" "${b%.*}"
+ext="<span class="math-inline">\({b##*.}"; echo "\)</span>{ext,,}" "${b%.*}.jpg"
 </code></pre>
 </div>
 <hr>
@@ -1171,8 +1334,8 @@ rsync "${args[@]}"
 <pre><code class="language-bash">mapfile -t lines &lt; hosts.txt        # One element per line (Bash 4+; also called readarray)
 mapfile -t logs &lt; &lt;(find /var/log -name '*.log' -mtime -1)   # From a command (Section 17)
 
+shopt -s nullglob                   # Must come BEFORE the glob; otherwise no matches leaves "*.csv"
 files=(*.csv)                       # From a glob: safe with any filename
-shopt -s nullglob                   # ...but without this, no matches leaves the literal "*.csv"
 </code></pre>
 <p><code>mapfile</code> isn't in Bash 3.2; the portable fallback is a <code>while IFS= read -r</code> loop that appends (Section 13).</p>
 <h4 id="associative-arrays-bash-4">Associative Arrays (Bash 4+)</h4>
@@ -1198,9 +1361,9 @@ if [[ -v port[web] ]]; then echo "web is configured"; fi   # Key exists? (Bash 4
 <pre><code class="language-bash">mkdir -p /tmp/arr &amp;&amp; cd /tmp/arr &amp;&amp; touch "one two.txt" three.txt
 files=(*.txt); echo "found ${#files[@]} files"
 for f in "${files[@]}"; do echo "[$f]"; done
-cmd=(ls -l --); cmd+=("${files[@]}"); "${cmd[@]}"
-declare -A ext_count; for f in /etc/*.*; do e="${f##*.}"; ext_count[$e]=$(( ${ext_count[$e]:-0} + 1 )); done
-for e in "${!ext_count[@]}"; do echo "${ext_count[$e]} $e"; done | sort -rn | head -5
+cmd=(ls -l --); cmd+=("<span class="math-inline">\({files[@]}"); "\)</span>{cmd[@]}"
+declare -A ext_count; for f in /etc/*.*; do e="${f##*.}"; ext_count[<span class="math-inline">\(e]=\)</span>(( ${ext_count[$e]:-0} + 1 )); done
+for e in "<span class="math-inline">\({!ext_count[@]}"; do echo "\)</span>{ext_count[$e]} $e"; done | sort -rn | head -5
 </code></pre>
 </div>
 <hr>
@@ -1340,14 +1503,17 @@ fi
 </code></pre>
 <h4 id="validating-input">Validating Input</h4>
 <p>This is where tests earn their keep. Check every argument before using it:</p>
-<pre><code class="language-bash">[[ $port =~ ^[0-9]+$ ]] &amp;&amp; (( port &gt;= 1 &amp;&amp; port &lt;= 65535 )) ||
-  { echo "bad port: $port" &gt;&amp;2; exit 2; }
+<pre><code class="language-bash">if ! [[ $port =~ ^[1-9][0-9]{0,4}$ ]] || (( port &gt; 65535 )); then
+  echo "bad port: $port" &gt;&amp;2
+  exit 2
+fi
 </code></pre>
+<p>Starting with <code>[1-9]</code> and capping at 5 digits avoids both the leading-zero octal trap (<code>080</code>, <code>0100000</code>) and 64-bit integer overflow before <code>(( ... ))</code> ever runs.</p>
 <div class="callout try">
 <p><strong>Try It Yourself (2 mins):</strong></p>
 <pre><code class="language-bash">x=""; [ $x = hi ] ; echo "exit: $?"     # see the error
 [[ $x == hi ]]; echo "exit: $?"          # clean 1
-for v in 42 -3 4.2 abc; do [[ $v =~ ^-?[0-9]+$ ]] &amp;&amp; echo "$v int" || echo "$v not"; done
+for v in 42 -3 4.2 abc; do [[ <span class="math-inline">\(v =~ ^-?[0-9]+\)</span> ]] &amp;&amp; echo "$v int" || echo "$v not"; done
 touch /tmp/old; sleep 1; touch /tmp/new; [[ /tmp/new -nt /tmp/old ]] &amp;&amp; echo newer
 </code></pre>
 </div>
@@ -1578,15 +1744,15 @@ is_even 4 &amp;&amp; echo "4 is even"; is_even 7 || echo "7 is odd"
 <p>Every command, function and script ends with an <strong>exit code</strong> (also called exit status): a number from 0 to 255. <strong>0 means success. Anything else means failure.</strong> Your script's exit code is how cron, systemd, CI pipelines and other scripts know whether it worked, so it's part of your script's interface.</p>
 <h4 id="reading">Reading <code>$?</code></h4>
 <p><code>$?</code> holds the exit code of the most recent command, and it's overwritten by the very next one:</p>
-<pre><code class="language-bash">grep -q "needle" haystack.txt
-status=$?                  # Save it immediately if you need it later
+<pre><code class="language-bash">status=0
+grep -q "needle" haystack.txt || status=$?   # || prevents set -e from exiting on 1 or 2
 case $status in
   0) echo "found" ;;
   1) echo "not found" ;;
   *) echo "grep error (missing file?)" ;;   # grep uses 2 for real errors
 esac
 </code></pre>
-<p>Most of the time you don't need <code>$?</code> at all. <code>if cmd; then</code> checks it for you, and it's cleaner.</p>
+<p>Notice the <code>|| status=$?</code>: under <code>set -e</code> (Section 5), a bare <code>grep -q</code> would exit the script on status <code>1</code> or <code>2</code> before you ever reached <code>status=$?</code>. Most of the time you don't need <code>$?</code> at all—<code>if cmd; then</code> checks it for you and is cleaner.</p>
 <h4 id="codes-worth-recognizing">Codes Worth Recognizing</h4>
 <table>
 <thead>
@@ -1806,7 +1972,7 @@ comm -13 &lt;(sort allowed.txt) &lt;(sort seen.txt)        # Lines only in seen.
 while IFS= read -r f; do echo "$f"; done &lt; &lt;(find . -name '*.md')
 tar -czf - src/ | tee &gt;(sha256sum &gt; backup.sha256) &gt; backup.tar.gz   # &gt;( ) writes
 </code></pre>
-<p>It's Bash-only (not POSIX <code>sh</code>), and it's one of the features that makes Bash worth choosing over <code>sh</code>.</p>
+<p>It's Bash-only (not POSIX <code>sh</code>), and it's one of the features that makes Bash worth choosing over <code>sh</code>. One caveat with <code>&gt;(...)</code>: it runs <strong>asynchronously</strong>, so Bash doesn't wait for <code>sha256sum</code> to finish writing <code>backup.sha256</code> before starting the next command. If the next line reads <code>backup.sha256</code>, call <code>wait</code> (Bash 4.4+) or run <code>sha256sum backup.tar.gz &gt; backup.sha256</code> in a separate step.</p>
 <h4 id="subshells-vs-groups">Subshells <code>( )</code> vs. Groups <code>{ }</code></h4>
 <p>Both group commands, but they're very different:</p>
 <div class="diagram-box"><div class="mermaid-svg"><svg id="mmd4" width="100%" xmlns="http://www.w3.org/2000/svg" class="flowchart" style="max-width: 896px;" viewBox="0 0 896 222" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mmd4{font-family:Helvetica,Arial,sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mmd4 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mmd4 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mmd4 .error-icon{fill:#552222;}#mmd4 .error-text{fill:#552222;stroke:#552222;}#mmd4 .edge-thickness-normal{stroke-width:1px;}#mmd4 .edge-thickness-thick{stroke-width:3.5px;}#mmd4 .edge-pattern-solid{stroke-dasharray:0;}#mmd4 .edge-thickness-invisible{stroke-width:0;fill:none;}#mmd4 .edge-pattern-dashed{stroke-dasharray:3;}#mmd4 .edge-pattern-dotted{stroke-dasharray:2;}#mmd4 .marker{fill:#666;stroke:#666;}#mmd4 .marker.cross{stroke:#666;}#mmd4 svg{font-family:Helvetica,Arial,sans-serif;font-size:16px;}#mmd4 p{margin:0;}#mmd4 .label{font-family:Helvetica,Arial,sans-serif;color:#000000;}#mmd4 .cluster-label text{fill:#333;}#mmd4 .cluster-label span{color:#333;}#mmd4 .cluster-label span p{background-color:transparent;}#mmd4 .label text,#mmd4 span{fill:#000000;color:#000000;}#mmd4 .node rect,#mmd4 .node circle,#mmd4 .node ellipse,#mmd4 .node polygon,#mmd4 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#mmd4 .rough-node .label text,#mmd4 .node .label text,#mmd4 .image-shape .label,#mmd4 .icon-shape .label{text-anchor:middle;}#mmd4 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mmd4 .rough-node .label,#mmd4 .node .label,#mmd4 .image-shape .label,#mmd4 .icon-shape .label{text-align:center;}#mmd4 .node.clickable{cursor:pointer;}#mmd4 .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#mmd4 .arrowheadPath{fill:#333333;}#mmd4 .edgePaths .path{stroke:#666;stroke-width:1px;}#mmd4 .flowchart-link{stroke:#666;fill:none;}#mmd4 .edgeLabel{background-color:white;text-align:center;}#mmd4 .edgeLabel p{background-color:white;}#mmd4 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#mmd4 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mmd4 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#mmd4 .cluster text{fill:#333;}#mmd4 .cluster span{color:#333;}#mmd4 .node .collapsed-indicator{fill:#707070;stroke:none;opacity:0.6;}#mmd4 .node .collapsed-separator{stroke:#707070;stroke-width:0.75px;}#mmd4 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Helvetica,Arial,sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#mmd4 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#mmd4 rect.text{fill:none;stroke-width:0;}#mmd4 .icon-shape,#mmd4 .image-shape{background-color:white;text-align:center;}#mmd4 .icon-shape p,#mmd4 .image-shape p{background-color:white;padding:2px;}#mmd4 .icon-shape .label rect,#mmd4 .image-shape .label rect{opacity:0.5;background-color:white;fill:white;}#mmd4 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mmd4 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mmd4 .node .neo-node{stroke:#999;}#mmd4 [data-look="neo"].node rect,#mmd4 [data-look="neo"].cluster rect,#mmd4 [data-look="neo"].node polygon{stroke:url(#mmd4-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd4 [data-look="neo"].swimlane.cluster rect{filter:none;}#mmd4 [data-look="neo"].node path{stroke:url(#mmd4-gradient);stroke-width:1px;}#mmd4 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd4 [data-look="neo"].node .neo-line path{stroke:#999;filter:none;}#mmd4 [data-look="neo"].node circle{stroke:url(#mmd4-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd4 [data-look="neo"].node circle .state-start{fill:#000000;}#mmd4 [data-look="neo"].icon-shape .icon{fill:url(#mmd4-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd4 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mmd4-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd4 :root{--mermaid-font-family:Helvetica,Arial,sans-serif;}</style><g><marker id="mmd4_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd4_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd4_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd4_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mmd4_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd4_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd4_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd4_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd4_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd4_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd4_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mmd4_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M232.453,72L242.544,67.833C252.635,63.667,272.818,55.333,286.409,51.167C300,47,307,47,310.5,47L314,47" id="mmd4-L_S_A_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_S_A_0" data-points="W3sieCI6MjMyLjQ1MzEyNSwieSI6NzJ9LHsieCI6MjkzLCJ5Ijo0N30seyJ4IjozMTgsInkiOjQ3fV0=" data-look="classic" marker-end="url(#mmd4_flowchart-v2-pointEnd)"></path><path d="M578,47L582.167,47C586.333,47,594.667,47,602.333,47C610,47,617,47,620.5,47L624,47" id="mmd4-L_A_R1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_R1_0" data-points="W3sieCI6NTc4LCJ5Ijo0N30seyJ4Ijo2MDMsInkiOjQ3fSx7IngiOjYyOCwieSI6NDd9XQ==" data-look="classic" marker-end="url(#mmd4_flowchart-v2-pointEnd)"></path><path d="M232.453,150L242.544,154.167C252.635,158.333,272.818,166.667,286.409,170.833C300,175,307,175,310.5,175L314,175" id="mmd4-L_S_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_S_B_0" data-points="W3sieCI6MjMyLjQ1MzEyNSwieSI6MTUwfSx7IngiOjI5MywieSI6MTc1fSx7IngiOjMxOCwieSI6MTc1fV0=" data-look="classic" marker-end="url(#mmd4_flowchart-v2-pointEnd)"></path><path d="M578,175L582.167,175C586.333,175,594.667,175,602.333,175C610,175,617,175,620.5,175L624,175" id="mmd4-L_B_R2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_R2_0" data-points="W3sieCI6NTc4LCJ5IjoxNzV9LHsieCI6NjAzLCJ5IjoxNzV9LHsieCI6NjI4LCJ5IjoxNzV9XQ==" data-look="classic" marker-end="url(#mmd4_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_S_A_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_A_R1_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_S_B_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_B_R2_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g></g><g class="nodes"><g class="node default" id="mmd4-flowchart-S-0" data-look="classic" transform="translate(138, 111)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"></rect><g class="label" style="" transform="translate(-100, -24)"><rect></rect><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Main shell: dir=/home/sam, x=1</p></span></div></foreignObject></g></g><g class="node default" id="mmd4-flowchart-A-1" data-look="classic" transform="translate(448, 47)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"></rect><g class="label" style="" transform="translate(-100, -24)"><rect></rect><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>( cd /tmp; x=2 ) runs in a CHILD copy</p></span></div></foreignObject></g></g><g class="node default" id="mmd4-flowchart-R1-3" data-look="classic" transform="translate(758, 47)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"></rect><g class="label" style="" transform="translate(-100, -24)"><rect></rect><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Back in main: still /home/sam, x is still 1</p></span></div></foreignObject></g></g><g class="node default" id="mmd4-flowchart-B-5" data-look="classic" transform="translate(448, 175)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"></rect><g class="label" style="" transform="translate(-100, -24)"><rect></rect><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>{ cd /tmp; x=2; } runs in the SAME shell</p></span></div></foreignObject></g></g><g class="node default" id="mmd4-flowchart-R2-7" data-look="classic" transform="translate(758, 175)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"></rect><g class="label" style="" transform="translate(-100, -24)"><rect></rect><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Back in main: now in /tmp, x is 2</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mmd4-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="mmd4-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="mmd4-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="hsl(0, 0%, 83.3333333333%)" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(0, 0%, 88.9215686275%)" stop-opacity="1"></stop></linearGradient></svg></div></div>
@@ -1816,7 +1982,7 @@ tar -czf - src/ | tee &gt;(sha256sum &gt; backup.sha256) &gt; backup.tar.gz   # 
 <p>Use <code>( )</code> when you want isolation (a temporary <code>cd</code>, temporary <code>set +e</code>, or variables you don't want to leak). Use <code>{ }</code> when you just want to treat several commands as one for a redirect or an <code>||</code>. Subshells cost a <code>fork</code>, so avoid them in tight loops.</p>
 <div class="callout try">
 <p><strong>Try It Yourself (3 mins):</strong></p>
-<pre><code class="language-bash">false | true; echo "status=$? all=${PIPESTATUS[*]}"
+<pre><code class="language-bash">false | true; echo "status=<span class="math-inline">\(? all=\)</span>{PIPESTATUS[*]}"
 x=1; ( x=2 ); echo "after subshell x=$x"; { x=3; }; echo "after group x=$x"
 diff &lt;(printf '1\n2\n3\n') &lt;(printf '1\n3\n4\n')
 pwd; (cd /tmp &amp;&amp; pwd); pwd
@@ -2087,8 +2253,8 @@ sleep 300 &amp; wait $!         # Waiting with wait (not a bare sleep) lets trap
 <p>Reach for <code>kill -9</code> last, because it skips every cleanup trap. Send <code>TERM</code>, wait a few seconds, <em>then</em> escalate.</p>
 <h4 id="xargs-p-easy-parallelism"><code>xargs -P</code>: Easy Parallelism</h4>
 <p><code>xargs</code> turns lines of input into command arguments; <code>-P N</code> runs up to N at once. It's the simplest way to parallelize a big batch:</p>
-<pre><code class="language-bash"># Compress every .log file, 4 at a time, safe with any filename (Section 24 explains -print0/-0)
-find /var/log/myapp -name '*.log' -print0 | xargs -0 -n 1 -P 4 gzip
+<pre><code class="language-bash"># Compress every .log file, 4 at a time, safe with any filename (-r skips running gzip if 0 files match; Section 24)
+find /var/log/myapp -name '*.log' -print0 | xargs -0 -r -n 1 -P 4 gzip
 
 # Check HTTP status of many URLs, 8 at a time
 xargs -n 1 -P 8 curl -s -o /dev/null -w '%{http_code} %{url_effective}\n' &lt; urls.txt
@@ -2163,7 +2329,7 @@ sed -n '10,20p' big.log                                     # Print lines 10-20 
 sed '/^#/d; /^$/d' config                                   # Drop comments and blank lines
 sed "s|@HOST@|$host|g" template &gt; out                       # Any delimiter works: | avoids / clashes
 </code></pre>
-<p>In-place editing differs between GNU and macOS: <code>sed -i 's/a/b/' f</code> on Linux, <code>sed -i '' 's/a/b/' f</code> on macOS (Section 35). For portable scripts, write to a temp file and <code>mv</code> it back.</p>
+<p>Only interpolate a shell variable into <code>sed</code> when you trust or have validated its value: characters like <code>&amp;</code>, <code>\</code>, <code>|</code> or newlines corrupt the substitution (and on GNU <code>sed</code>, untrusted input can even execute commands via the <code>e</code> flag). For arbitrary strings, pass values via environment variables (<code>envsubst</code>) or <code>awk -v</code> instead. In-place editing also differs between GNU and macOS: <code>sed -i 's/a/b/' f</code> on Linux, <code>sed -i '' 's/a/b/' f</code> on macOS (Section 35). For portable scripts, write to a temp file and <code>mv</code> it back.</p>
 <h4 id="awk-when-cut-isnt-enough"><code>awk</code>: When <code>cut</code> Isn't Enough</h4>
 <p><code>awk</code> splits each line into fields <code>$1</code>, <code>$2</code>… and runs a small program on each. It's a full language; in scripts, a few patterns cover most needs:</p>
 <pre><code class="language-bash">awk '{ print $1 }' access.log | sort | uniq -c | sort -rn | head    # Top client IPs
@@ -2245,8 +2411,8 @@ for f in $(find . -name '*.txt'); do rm "$f"; done   # Same bug, different shape
 <pre><code class="language-bash"># 1. Let find run the command itself; {} + batches many files per call
 find . -name '*.txt' -exec rm -- {} +
 
-# 2. NUL-separated into xargs (-0 reads NUL-separated input)
-find . -name '*.log' -mtime +30 -print0 | xargs -0 rm -f --
+# 2. NUL-separated into xargs (-0 reads NUL input; -r skips running if nothing matched on GNU Linux)
+find . -name '*.log' -mtime +30 -print0 | xargs -0 -r rm -f --
 
 # 3. NUL-separated into a Bash loop (read -d '' reads up to a NUL)
 while IFS= read -r -d '' f; do
@@ -2314,8 +2480,8 @@ for f in ./src/**/*.sh; do shellcheck "$f"; done
 <p><strong>Try It Yourself (3 mins):</strong></p>
 <pre><code class="language-bash">mkdir -p /tmp/evil &amp;&amp; cd /tmp/evil
 touch "plain.txt" "two words.txt" "./-n.txt" $'new\nline.txt'
-find . -name '*.txt' | xargs ls -l               # watch it break
-find . -name '*.txt' -print0 | xargs -0 ls -l -- # works for all four
+find . -name '*.txt' | xargs ls -l                  # watch it break
+find . -name '*.txt' -print0 | xargs -0 -r ls -l -- # works for all four (and safe when empty)
 </code></pre>
 </div>
 <hr>
@@ -2669,30 +2835,36 @@ on_error() {
 # Print the physical absolute path of a directory, even if its last
 # parts don't exist yet (we haven't created the destination yet).
 abs_dir() {
-  local dir=${1%/} rest=""
+  local dir=$1 rest="" base
+  while [[ $dir == */ &amp;&amp; $dir != / ]]; do dir=${dir%/}; done
   while [[ -n $dir &amp;&amp; ! -d $dir ]]; do
     rest="/${dir##*/}$rest"
     dir=$(dirname -- "$dir")
   done
-  printf '%s%s\n' "$(cd -- "${dir:-/}" &amp;&amp; pwd -P)" "$rest"
+  base=$(cd -- "${dir:-/}" &amp;&amp; pwd -P)
+  if [[ -z $rest ]]; then
+    printf '%s\n' "$base"
+  else
+    printf '%s%s\n' "${base%/}" "$rest"
+  fi
 }
 
 prepare_dest() {
   local src_abs dest_abs
   src_abs=$(abs_dir "$SOURCE_DIR")
   dest_abs=$(abs_dir "$DEST_DIR")
-  if [[ $dest_abs == "$src_abs" || $dest_abs == "$src_abs"/* ]]; then
+  if [[ $dest_abs == "$src_abs" || $dest_abs == "${src_abs%/}"/* ]]; then
     die "destination $DEST_DIR is inside the source; the backup would eat itself"
   fi
   if [[ ! -d $DEST_DIR ]]; then
     run mkdir -p -- "$DEST_DIR"
   fi
-  if [[ -d $DEST_DIR ]]; then   # still missing only in a dry run
+  if (( ! DRY_RUN )); then
     acquire_lock
   fi
 }
 </code></pre>
-<p>Notice the order: the safety check happens <em>before</em> <code>mkdir</code>, so a refused run leaves no trace. In dry-run mode <code>run mkdir</code> only logs, so the lock is skipped when the folder doesn't exist yet.</p>
+<p>Notice the order: the safety check happens <em>before</em> <code>mkdir</code>, so a refused run leaves no trace. Stripping a trailing <code>/</code> in <code>"${src_abs%/}"/*</code> ensures even backing up <code>/</code> itself is caught (<code>/*</code> instead of <code>//*</code>). And skipping <code>acquire_lock</code> during <code>--dry-run</code> ensures a dry run truly writes nothing to disk (not even <code>.snapkeep.lock</code>) and works against read-only destinations.</p>
 <h3 id="31-the-backup-the-rotation-and-main">31. The Backup, the Rotation and <code>main</code></h3>
 <h4 id="making-the-backup-atomically">Making the Backup Atomically</h4>
 <p>The single most important trick in this script: <strong>never write directly to the final file name.</strong> Write to a hidden temp file in the same directory, check it, then <code>mv</code> it into place. A rename within one filesystem is atomic, so anything that looks like <code>site-20261203-020000.tar.gz</code> is always a complete archive. If <code>tar</code> fails halfway, the <code>ERR</code> trap logs it, <code>set -e</code> stops the script, and <code>cleanup</code> deletes the partial temp file.</p>
@@ -3135,7 +3307,7 @@ ssh web1 "cat /srv/uploads/$file"        # The remote shell parses $file too!
 bash -c 'wc -l -- "$1"' _ "$file"
 ssh web1 "cat -- $(printf '%q' "/srv/uploads/$file")"   # Quote for the remote shell
 </code></pre>
-<p>The same rule applies to <code>awk</code> (<code>-v</code>), <code>jq</code> (<code>--arg</code>), <code>find -exec</code> (<code>{}</code>), SQL (<code>psql -v</code>), and anything else with its own language: <strong>data goes in as arguments or variables, never pasted into program text.</strong></p>
+<p>The same rule applies to <code>awk</code> (<code>-v</code>), <code>jq</code> (<code>--arg</code>), <code>find -exec</code> (<code>{}</code>), SQL (<code>psql -v</code>), and anything else with its own language: <strong>data goes in as arguments or variables, never pasted into program text.</strong> Watch out for <strong>Bash arithmetic injection</strong> too: <code>$(( x + 1 ))</code>, <code>(( x &gt; 0 ))</code>, <code>[[ $x -eq 0 ]]</code>, and <code>declare -i n=$x</code> all evaluate <code>$x</code> as an expression, so an untrusted value like <code>a[$(id)]</code> runs <code>id</code>. Validate numeric input against a regex <em>before</em> any arithmetic.</p>
 <h4 id="eval-is-almost-always-wrong"><code>eval</code> Is Almost Always Wrong</h4>
 <p><code>eval</code> runs a string as Bash code. Any outside data in that string is an injection. Nearly every use has a safer replacement: arrays for building commands (Section 10), <code>printf -v "$name"</code> for dynamic assignment (Section 26), <code>${!name}</code> or namerefs for indirection (Section 9). If you think you need <code>eval</code>, you probably need an array.</p>
 <h4 id="hostile-filenames">Hostile Filenames</h4>
@@ -3195,10 +3367,10 @@ ssh web1 "cat -- $(printf '%q' "/srv/uploads/$file")"   # Quote for the remote s
 <td style="text-align: left;"><code>StandardOutPath</code> in the plist</td>
 </tr>
 <tr>
-<td style="text-align: left;">Missed runs (machine off)</td>
+<td style="text-align: left;">Missed runs (off / asleep)</td>
 <td style="text-align: left;">Skipped</td>
-<td style="text-align: left;"><code>Persistent=true</code> catches up</td>
-<td style="text-align: left;">Runs at next wake</td>
+<td style="text-align: left;"><code>Persistent=true</code> catches up (even after power-off)</td>
+<td style="text-align: left;">Runs at next wake from sleep (skipped if powered off)</td>
 </tr>
 <tr>
 <td style="text-align: left;">Prevent overlap</td>
@@ -3218,7 +3390,7 @@ ssh web1 "cat -- $(printf '%q' "/srv/uploads/$file")"   # Quote for the remote s
 <pre><code class="language-cron">SHELL=/bin/bash
 PATH=/usr/local/bin:/usr/bin:/bin
 MAILTO=""
-30 2 * * * /usr/bin/flock -n /tmp/report.lock /home/sam/bin/report.sh &gt;&gt; /home/sam/logs/report.log 2&gt;&amp;1
+30 2 * * * /usr/bin/flock -n /home/sam/logs/report.lock /home/sam/bin/report.sh &gt;&gt; /home/sam/logs/report.log 2&gt;&amp;1
 0 3 * * 1 /home/sam/bin/weekly.sh "$(date +\%F)" &gt;&gt; /home/sam/logs/weekly.log 2&gt;&amp;1
 </code></pre>
 <p>Four cron facts that cause most "works in my terminal, not in cron" reports (Section 39):
@@ -3595,7 +3767,7 @@ MAILTO=""
 </tr>
 <tr>
 <td style="text-align: left;">Parallel batch</td>
-<td style="text-align: left;"><code>xargs -0 -n 1 -P 4 cmd</code></td>
+<td style="text-align: left;"><code>xargs -0 -r -n 1 -P 4 cmd</code></td>
 <td style="text-align: left;">(21)</td>
 </tr>
 </tbody>
@@ -3699,7 +3871,7 @@ MAILTO=""
 </tr>
 <tr>
 <td style="text-align: left;">Any filename</td>
-<td style="text-align: left;"><code>find . -print0 \| xargs -0 cmd --</code></td>
+<td style="text-align: left;"><code>find . -print0 \| xargs -0 -r cmd --</code></td>
 <td style="text-align: left;">(24)</td>
 </tr>
 <tr>
@@ -3981,4 +4153,4 @@ MAILTO=""
 </main>
 
 
-</body></html>
+<svg id="MJX-SVG-global-cache" style="display: none;"><defs></defs></svg></body></html>
