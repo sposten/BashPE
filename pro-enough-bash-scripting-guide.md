@@ -533,7 +533,7 @@ Two forms, two jobs:
 #### Gotchas
 - **No floats.** `echo $(( 10 / 3 ))` is `3`. For decimals, call out: `awk 'BEGIN { printf "%.2f\n", 10/3 }'` or `echo 'scale=2; 10/3' | bc`. If you need lots of this, it's Python time (Section 1).
 - **Leading zeros mean octal.** `$(( 08 + 1 ))` is an *error* ("value too great for base") because `08` looks like octal. This bites when you do math on `date +%m` or `date +%H`. Force base 10 with `$(( 10#$month + 1 ))`.
-- **Non-numbers become 0, silently.** `x=hello; echo $(( x + 1 ))` prints `1` (Bash treats `hello` as a variable name that's unset). Validate input first (Section 11).
+- **Non-numbers are evaluated as expressions, not rejected.** Without `set -u`, `x=hello; echo $(( x + 1 ))` treats `hello` as an unset variable (`0`) and prints `1`; with `set -u`, it aborts with `hello: unbound variable`. Worse, untrusted input like `x='a[$(cmd)]'` actually **executes `cmd`** inside `$(( ))`, `(( ))`, `[[ -eq ]]`, or `declare -i`. Always validate numbers with a regex before putting them in arithmetic (Section 11, Section 36).
 
 > **Try It Yourself (2 mins):**
 > ```bash
@@ -2657,7 +2657,7 @@ bash -c 'wc -l -- "$1"' _ "$file"
 ssh web1 "cat -- $(printf '%q' "/srv/uploads/$file")"   # Quote for the remote shell
 ```
 
-The same rule applies to `awk` (`-v`), `jq` (`--arg`), `find -exec` (`{}`), SQL (`psql -v`), and anything else with its own language: **data goes in as arguments or variables, never pasted into program text.**
+The same rule applies to `awk` (`-v`), `jq` (`--arg`), `find -exec` (`{}`), SQL (`psql -v`), and anything else with its own language: **data goes in as arguments or variables, never pasted into program text.** Watch out for **Bash arithmetic injection** too: `$(( x + 1 ))`, `(( x > 0 ))`, `[[ $x -eq 0 ]]`, and `declare -i n=$x` all evaluate `$x` as an expression, so an untrusted value like `a[$(id)]` runs `id`. Validate numeric input against a regex *before* any arithmetic.
 
 #### `eval` Is Almost Always Wrong
 `eval` runs a string as Bash code. Any outside data in that string is an injection. Nearly every use has a safer replacement: arrays for building commands (Section 10), `printf -v "$name"` for dynamic assignment (Section 26), `${!name}` or namerefs for indirection (Section 9). If you think you need `eval`, you probably need an array.
