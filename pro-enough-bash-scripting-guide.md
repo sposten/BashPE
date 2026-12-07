@@ -562,10 +562,10 @@ Parameter expansion is the `${...}` syntax, and it's where Bash quietly becomes 
 ```bash
 port="${PORT:-8080}"                            # Env var with a fallback
 : "${DEPLOY_ENV:?set DEPLOY_ENV to staging or prod}"   # Required; exits with that message
-curl ${TOKEN:+-H "Authorization: Bearer $TOKEN"} https://api.example.com/status
+curl ${PROXY:+--proxy "$PROXY"} https://api.example.com/status
 ```
 
-That middle line uses `:`, the "do nothing" builtin, just so the expansion gets evaluated. It's the idiomatic way to say "these variables must be set" at the top of a script. (The last line is one of those rare *deliberate* unquoted expansions: when `TOKEN` is empty, it vanishes entirely; when set, it becomes the header arguments. For anything fancier, build an array instead, Section 10.)
+That middle line uses `:`, the "do nothing" builtin, just so the expansion gets evaluated. It's the idiomatic way to say "these variables must be set" at the top of a script. (The last line is one of those rare *deliberate* unquoted expansions: when `PROXY` is empty, it vanishes entirely; when set, it becomes the two `--proxy` arguments. Don't pass secrets like API tokens on the command line though—read them from a file instead, Section 36—and for anything fancier, build an array, Section 10.)
 
 #### Length and Substrings
 ```bash
